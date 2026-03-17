@@ -1,0 +1,10 @@
+[Unit]
+Description=Email Auto-Drafter
+After=network.target
+
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=/opt/email-autodrafter
+ExecStart=/usr/bin/python3 email_drafter.py
+EnvironmentFile=/opt/email-autodrafter/.env

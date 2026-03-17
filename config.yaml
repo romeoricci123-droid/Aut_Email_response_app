@@ -1,0 +1,49 @@
+accounts:
+  - name: IGBMC
+    email: ricci@igbmc.fr
+    protocol: ews
+    server: https://igbmcmail.igbmc.fr/EWS/Exchange.asmx
+    username: "ricci"
+    password: "<from_env: IGBMC_EMAIL_PASSWORD>"
+    domain: ""
+
+  - name: INSERM
+    email: romeo.ricci@inserm.fr
+    protocol: ews
+    server: https://mail.inserm.fr/EWS/Exchange.asmx
+    username: romeo.ricci@inserm.fr
+    password: "<from_env: INSERM_EMAIL_PASSWORD>"
+
+  - name: Gmail
+    email: romeoricci123@gmail.com
+    protocol: imap
+    imap_server: imap.gmail.com
+    imap_port: 993
+    smtp_server: smtp.gmail.com
+    smtp_port: 587
+    password: "<from_env: GMAIL_APP_PASSWORD>"
+
+gemini:
+  api_key: "<from_env: GEMINI_API_KEY>"
+  model: gemini-3-flash-preview
+  temperature: 0.7
+  max_tokens: 1024
+
+drafter:
+  lookback_hours: 24
+  skip_senders:
+    - noreply@
+    - no-reply@
+    - newsletter@
+    - notifications@
+    - mailer-daemon@
+  skip_subjects:
+    - "Out of Office"
+    - "Automatic reply"
+    - "Abwesenheitsnotiz"
+  skip_if_draft_exists: true
+  auto_detect_language: true
+
+logging:
+  level: INFO
+  file: /var/log/email-drafter.log
